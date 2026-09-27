@@ -1,0 +1,16 @@
+dependencies -> needed by application
+devDependencies -> needed to develop/test/build the application
+
+
+
+======================= Installing Dependencies =======================
+    cmd > npm install express
+
+
+======================= Installing Dev Dependencies =======================
+    cmd > npm install --save-dev eslint
+    cmd > npm install -D eslint
+
+    "devDependencies": {
+        "eslint": "..."
+    }

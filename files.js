@@ -8,6 +8,9 @@ fs = require('fs');
 // ----------- 1A. Synchronously -------------
 fs.writeFileSync("text.txt", "This is just a simple example", "utf8");
 
+// ----------- Appending to a file -----------
+fs.appendFileSync("text.txt", "\nThis is just a simple example", "utf8");
+
 
 // ----------- 1B. Asynchronously -------------
 fs.writeFile("text.txt", "This is just a simple example", "utf8", (err) => {
@@ -15,6 +18,16 @@ fs.writeFile("text.txt", "This is just a simple example", "utf8", (err) => {
         console.error("Error writing file:", err);
     } else {
         console.log("File written successfully!");
+    }
+});
+
+
+// ---------- Appending  to a file ---------
+fs.appendFile("text.txt", "\nThis is just a simple example", "utf8", (err) => {
+    if (err) {
+        console.error("Error appending to file:", err);
+    } else {
+        console.log("File appended successfully!");
     }
 });
 
@@ -48,5 +61,15 @@ fs.mkdir("new-directory", (err) => {
         console.error("Error creating directory:", err);
     } else {
         console.log("Directory created successfully!");
+    }
+});
+
+
+// =========== 4. READING DIRECTORIES =================
+fs.readdir("./new-directory", (err, files) => {
+    if (err) {
+        console.error("Error reading directory:", err);
+    } else {
+        console.log("Files in the directory:", files);
     }
 });

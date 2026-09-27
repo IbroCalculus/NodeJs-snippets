@@ -1,101 +1,90 @@
 /*
-Consider modules to be the same as JavaScript libraries. They are sets of functions you want to include in your application
-To include a module, use the require() function with the name of the module:
+
+A module is a reusable piece of code that can expose functionality to other parts of your application.
+It can be your custom codes or third-party libraries. They get imported into a project file
+
+Modules can be imported in two ways: 
+1. Using CommonJS (require / module.exports):                       i.e; const math = require("./modules.js");
+2. Using ES6 Modules (import / export) (Modern and RECOMMENDED):    i.e; import { sum } from "./modules.js";
+
+NB: To enable Es6 import statement, add "type": "module" in package.json file
+    To enable CommonJS, either remove "type" property from package.json file, or make it "type": "commonjs"
 
 
-======== 1. Including Built-in Modules ===========
-NB: The http module allows Node.js to transfer data over the Hyper Text Transfer Protocol (HTTP).
+==================== Examples (Creating your own modules and importing) ====================
 
-var http = require('http');             // Now your application has access to the HTTP module, and is able to create a server:
+====== 1. Using CommonJS ======
 
-var server = http.createServer(function(req, res) {
-  res.writeHead(200, {'Content-Type': 'text/plain'});
-  res.end('Hello World\n');
-});
+-------------- a. Export (math.js) --------------
+      function add(a, b) {
+        return a + b;
+      }
 
+      function subtract(a, b) {
+        return a - b;
+      }
 
-
-======== 2. Create Your Own Modules (CHECK 2b below to see a second method of exporting) ===========
-NB: There are two methods of exporting modules; CommonJS and ES6. The example below uses CommonJS. 3 uses ES6.
-
-
-You can create your own modules, and easily include them in your applications. The following example creates a module that returns a date and time object:
-
-// createDateModule.js
-exports.myDateTime = function () {          // The exports keyword makes properties and methods available outside the module file.
-  return Date();
-}
-
-// ----- Include the module in any file -----
-// index.js
-var http = require('http');
-var dt = require('./createDateModule');
-
-var server = http.createServer(function (req, res) {
-  res.writeHead(200, {'Content-Type': 'text/plain'});
-  res.end('The server time is:'+ dt.myDateTime() + '\n');
-});
-
-server.listen(8080, "localhost");
-
-NB: Notice that we use ./ to locate the module, that means that the module is located in the same folder as the Node.js file.
+      // Export as an object
+      module.exports = { add, subtract };
 
 
-================ 2b. Create Your Own Modules (Another method of exporting) ===========
+-------------- b. Import (main.js) --------------
+    // Import the entire module object
+    const math = require("./math");
 
-// calculator.js
+    console.log(math.add(5, 3));      // 8
+    console.log(math.subtract(5, 3)); // 2
 
-function add(a,b){
-    return a + b;
-}
+    // Or destructure directly
+    const { add } = require("./math");
+    console.log(add(10, 4));          // 14
 
-function subtract(a,b){
-    return a - b;
-}
 
-function multiply(a,b){
-    return a * b;
-}
+====== 2. Using Es6 Modules ======
 
-    
-module.exports = {
-    add,
-    subtract,
-    multiply
-};
+-------------- a. Export (math.js) --------------
+    // Named exports
+    export function add(a, b) {
+      return a + b;
+    }
 
-// ----- Include the module in any file (ie index.js) -----
-
-var calc = require('./calculator');
-
-console.log(calc.add(2, 3)); // Outputs: 5
-console.log(calc.subtract(5, 2)); // Outputs: 3
-console.log(calc.multiply(3, 2)); // Outputs: 6
+    export function subtract(a, b) {
+      return a - b;
+    }
 
 
 
-======== 3. Using ES6 Modules ===========
+    // Optional: Default export (one per file)
+    export default function multiply(a, b) {
+      return a * b;
+    }
 
-// myModule.js
-export function greet(name) {
-  return `Hello, ${name}!`;
-}
 
-export function add(a, b) {
-  return a + b;
-}
 
-export function subtract(a, b) {
-  return a - b;
-}
+-------------- b. Import (main.js) --------------
+    // Named imports (must use curly braces and match names exactly)
+    import { add, subtract } from "./math.js";
 
-// ----- Include the module in any file (ie index.js) -----
+    // Default import (no braces, name can be anything)
+    import multiply from "./math.js";
 
-import { greet, add, subtract } from "./myModule.js";
-console.log(greet("World"));
-console.log(add(5, 3));
-console.log(subtract(10, 4));
+    console.log(add(5, 3));        // 8
+    console.log(subtract(5, 3));   // 2
+    console.log(multiply(5, 3));   // 15
 
+
+
+============================ Example 2 (Using built-in modules) ==================
+    import fs from "node:fs";
+    import path from "node:path";
+    import os from "node:os";
+    import crypto from "node:crypto";
+
+
+
+============================ Example 3 (Using third-party modules) ==================
+    import express from "express";              (npm install express)
+    import bodyParser from "body-parser";       (npm install body-parser)
 
 
 

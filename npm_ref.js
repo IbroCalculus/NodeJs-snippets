@@ -1,49 +1,50 @@
 /*
-NPM is a package manager for Node.js packages, or modules
 npm (Node Package Manager) is the Node.js equivalent of Python's pip. 
-Both are package managers that allow you to manage and install libraries or dependencies for your project.
-
 Whereas Python libraries are hosted on PyPI (Python Package Index). Node.js libraries are hosted on the npm registry.
+
 
 npm list -g --depth=0   // view all installed packages globally. NB: --depth=0: Limits the output to only top-level dependencies (ignores nested dependencies). It can be omitted.
 npm list --depth=0      // view all installed packages locally 
 
-============ INSTALLING PACKAGE ==============
-npm install       // This will install the package in the current directory listed in package.json. It will also create a node_modules folder in the current directory.
-npm install <package_name>
-npm install <package1_name> <package2_name> <package3_name>
+============ INSTALLING PACKAGE (CHECK ALSO: dependencies.txt) ==============
 
-============ CREATING PACAKGE ==============
-create a directory for the package and an entry point file in it; index.js
+npm install       // This will install the package in the current directory listed in package.json. It will also create a node_modules folder in the working directory.
+npm install <package_name>                                          OR npm i <package_name>
+npm install express@5.1.0                                           Installing a specific version
+npm install <package1_name> <package2_name> <package3_name>         Installing multiple packages
 
-In CMD:
-npm init            // And follow the steps. After completion, this will create a package.json file in your current directory.
- OR
-npm init -y         // Use this if you don't want to answer any questions. This will create a package.json file with default values.
+package.json file becomes something like:
 
-NB: You can also use the npm command to install packages into the package. ie; loadash, csv-generate ie
-
-
-------------- Within index.js (Its entry point) -------------
-
-const loadash = require('lodash');
-
-const names = ['John', 'Rabiu', 'Michael', "Jamil"];
-const capitalized = loadash.map(names, loadash.capitalized);
-
-console.log(capitalized);
+      "dependencies": {
+        "express": "...",
+        "mysql2": "...",
+        "zod": "..."
+      }
 
 
-----------------
-Within the package.json, add the following: "start": "node index.js". 
-ie:
+---------- UNINSTALLING A PACKAGE ----------
+  cmd > npm uninstall lodash   
+  
+  
+---------- Updating Packages ---------- 
+  cmd > npm update
 
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"                                  // THIS LINE
-  },
+---------- Outdated Packages (Inspect outdated packages) ----------
+  cmd > npm outdated
 
-============ PUBLISHING PACAKGE ==============
+
+---------- NPX ------------
+npx allows you to execute packages/tools, often without permanently installing them globally.
+
+
+
+================= Global vs Local Packages ==================
+Global packages are installed in the global node_modules directory, which is not part of your project.
+Local packages are installed in the project's node_modules directory, which is part of your project.
+
+cmd > npm install -g some-package           ( The -g means global. )
+cmd > npm install some-package              ( This installs the package locally. )
+
 
 
 
