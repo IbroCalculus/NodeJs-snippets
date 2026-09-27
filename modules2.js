@@ -1,6 +1,21 @@
 /*
-This is examples of some common modules: ie path, File system and http module
+This is examples of some common modules: ie path, File system and http module:
+    node: explicitly tells Node: "This is a built-in Node module."
 
+        node:fs       → filesystem                          import fs from "node:fs";
+        node:path     → file/directory paths                import path from "node:path";
+        node:os       → operating system
+        node:process  → current process
+        node:url      → URL handling
+        node:crypto   → cryptography
+        node:http     → HTTP servers/clients
+        node:events   → event system
+        node:stream   → streams
+
+
+
+
+        
 ============= 1. Path Module =============
 The path module is a built-in utility module that provides methods for working with file and directory paths.
 
