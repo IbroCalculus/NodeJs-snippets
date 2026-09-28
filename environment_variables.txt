@@ -1,0 +1,29 @@
+================= Method 1: Modern Node.js (v20.6.0+) — No Extra Packages Needed =======
+
+-------------- .env ------------------
+SUPABASE_URL="https://utjwgjdyccqgtffgcskd.supabase.co"
+SUPABASE_ANON_KEY="your-anon-key-here"
+
+
+------------ .js ---------------
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+console.log("URL:", supabaseUrl);
+
+
+Run Node with the built-in --env-file flag:
+cmd > node --env-file=.env index.js
+
+
+
+================= Method 2: Using dotenv (Standard for Node.js < v20.6.0 or any Node project) =======
+npm install dotenv
+
+import "dotenv/config"; // If using ES Modules (import)
+// require('dotenv').config(); // If using CommonJS (require)
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+
+console.log("URL:", supabaseUrl);
