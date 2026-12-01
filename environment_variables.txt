@@ -18,12 +18,25 @@ cmd > node --env-file=.env index.js
 
 
 ================= Method 2: Using dotenv (Standard for Node.js < v20.6.0 or any Node project) =======
-npm install dotenv
 
-import "dotenv/config"; // If using ES Modules (import)
-// require('dotenv').config(); // If using CommonJS (require)
+cmd > npm install dotenv
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+----------------- .env ------------------
+IP=127.0.0.1
+PORT=3002
 
-console.log("URL:", supabaseUrl);
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=nodejs_db
+
+
+----------------- .js (.mjs) ------------------
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const IP = process.env.IP;
+const PORT = process.env.PORT;
+
+console.log(`IP ADDRESS: ${IP}, PORT: ${PORT}`);

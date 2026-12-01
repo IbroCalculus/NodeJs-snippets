@@ -5,9 +5,9 @@ It can be your custom codes or third-party libraries. They get imported into a p
 
 Modules can be imported in two ways: 
 1. Using CommonJS (require / module.exports):                       i.e; const math = require("./modules.js");
-2. Using ES6 Modules (import / export) (Modern and RECOMMENDED):    i.e; import { sum } from "./modules.js";
+2. Using ES Modules (import / export) (Modern and RECOMMENDED):     i.e; import { sum } from "./modules.js";
 
-NB: To enable Es6 import statement, add "type": "module" in package.json file
+NB: To enable Es import statement, add "type": "module" in package.json file
     To enable CommonJS, either remove "type" property from package.json file, or make it "type": "commonjs"
 
 
@@ -40,7 +40,7 @@ NB: To enable Es6 import statement, add "type": "module" in package.json file
     console.log(add(10, 4));          // 14
 
 
-====== 2. Using Es6 Modules ======
+====== 2. Using ES Modules ======
 
 -------------- a. Export (math.js) --------------
     // Named exports

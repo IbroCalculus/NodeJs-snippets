@@ -1,4 +1,7 @@
 
+NB: A nodejs file can have an extension of .js (javascript), .mjs (if using es6 modules) or .cjs (if using commonjs modules).
+
+
 ================ What is NodeJs =================
 
 JavaScript is the language. Node.js is a runtime that allows JavaScript to run outside the browser.
@@ -15,6 +18,7 @@ Node.js Is NOT a Programming Language
 CHECK: npm_ref.js
 
 ===================== Installing Node.js on Windows ============
+
 Download and install from the website.
 Check if installed/version via cmd > node -v OR cmd > node --version
 
@@ -26,6 +30,7 @@ NB: Better to create a package.json on start of project using "npm init -y" comm
 
 
 ========= Creating a new proper node project  ==========
+
 1. Create a new project folder
 
 2. create the .js file, i.e; src/index.js:
@@ -43,9 +48,10 @@ NB: Better to create a package.json on start of project using "npm init -y" comm
         "license": "ISC",
         "author": "",
         "type": "commonjs",
-        "main": "main.js",
+        "main": "main.js",              # "main": "<value.js>" Specifies the traditional entry point when your package is loaded
         "scripts": {
-          "test": "echo \"Error: no test specified\" && exit 1"
+          "test": "echo \"Error: no test specified\" && exit 1",
+          "mainjs": "node main.js"
         }
       }
 
@@ -55,13 +61,16 @@ NB: Change "type": "commonjs", to "type": "module", to use ES6
 
 ======= Running a javascript file (ie test.js) =====
 
-NB: If opening an existing project with a package.json file, first run "npm start" to install dependencies from package.json and package-lock.json.
+NB: If opening an existing project with a package.json file, first run "npm install" to install dependencies from package.json and package-lock.json.
+    This will create a node_modules folder
 
 
   --test.js --
    console.log(`This is test.js file`);
 
-Run via command: node test.js OR nodemon test.js if nodemon package is installed to enable auto relaod.
+Run via command: node test.js OR nodemon test.js if nodemon package is installed to enable auto relaod. 
+                 Or if scripts  section is added to package.json (As seen above), run "npm run mainjs".
+                 Or run via "node .", this will execute the entry point file as specified via; "main": "main.js", (ie main.js will run)
 NB: Alternative to using nodemon is "node --watch test.js"
 
 
@@ -69,8 +78,8 @@ NB: Alternative to using nodemon is "node --watch test.js"
 
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/main.js",
-    "dev": "nodemon src/main.js"
+    "start": "node main.js",                                  # npm run start: will execute main.js in nodejs
+    "dev": "nodemon main.js"                                  # npm run dev: will execute main.js in nodejs with nodemon    
   },
 
 

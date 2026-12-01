@@ -1,16 +1,37 @@
+
+========================= Dependency vs Package =======================
+
+A package is a collection of files that are published to the npm registry.
+A dependency is a package that is needed by the application.
+
+---------------------------------------
 dependencies -> needed by application
 devDependencies -> needed to develop/test/build the application
 
+A transitive dependency is something required by another dependency.
 
 
 ======================= Installing Dependencies =======================
     cmd > npm install express
+    
+    "dependencies": {
+        "express": "^5.3.0"
+    }
 
 
 ======================= Installing Dev Dependencies =======================
-    cmd > npm install --save-dev eslint
+    cmd > npm install --save-dev eslint      OR      npm install eslint --save-dev
     cmd > npm install -D eslint
 
     "devDependencies": {
         "eslint": "..."
     }
+
+
+======================== Some common dependencies ========================
+    lodash	        Utility functions
+    axios	        HTTP requests
+    express	        Node.js web framework
+    dayjs	        Date manipulation
+    react	        Building user interfaces
+    mongoose	    MongoDB object modeling    
