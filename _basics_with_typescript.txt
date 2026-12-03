@@ -1,0 +1,92 @@
+
+============= Setup NodeJS Project with Typescript ==============
+
+ cmd > npm init -y                                  (This creates a package.json file. Change "type": "module",)
+ cmd > npm install -g nodemon
+ cmd > npm install typescript@latest --save-dev
+ cmd > npx tsc --init                               (This creates a tsconfig.json file)
+ cmd > npm install tsx --save-dev                   (This allows us to execute .ts files without first compiling them to .js) 
+
+
+
+-------------- Configure package.json ------------------
+
+  "scripts": {
+    "build": "tsc"                      # (OR npx tsc OR tsc --watch)  This will compile typescript to javascript
+    "start"  "node dist/main.js"      # This will run the compiled javascript
+  },
+  "type": "module",
+
+
+
+-------------- tsconfig.json configuration (Copy and Replace) --------------
+
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2020",
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": false,
+    "declaration": false,
+    "declarationMap": false,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "useUnknownInCatchVariables": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+
+
+
+----------- Running a typescript file (ie test.ts) -----------
+
+NB: If opening an existing project with a package.json file, first run "npm install" to install dependencies from package.json and package-lock.json.
+    This will create a node_modules folder
+
+
+  --test.ts --
+   console.log(`This is test.js file`);
+
+
+------- Method 1: Compile .ts to .js file and then run ---------
+  cmd > tsc (OR npx tsc OR tsc --watch)
+  cmd > node test.js
+
+
+------- Method 2: Execute .ts file directly ---------
+  cmd > npm install tsx --save-dev
+  cmd > npx tsx test.ts

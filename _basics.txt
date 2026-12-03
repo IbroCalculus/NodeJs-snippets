@@ -19,21 +19,23 @@ CHECK: npm_ref.js
 
 ===================== Installing Node.js on Windows ============
 
-Download and install from the website.
+--- Download and install from the website ---
 Check if installed/version via cmd > node -v OR cmd > node --version
+
+--- Initialize npm ---
+  cmd > npm init -y
+
 
 ----- Install nodemon (Not necessary to install and use nodemon, can simply use node --watch to watch for changes. Check below) -------
 Nodemon is a package that runs a javascript file and watches for changes. (ie helps with reloading when there is a change)
 npm install -g nodemon
-
-NB: Better to create a package.json on start of project using "npm init -y" command.
 
 
 ========= Creating a new proper node project  ==========
 
 1. Create a new project folder
 
-2. create the .js file, i.e; src/index.js:
+2. create the .js (or .ts) file, i.e; src/index.js:
       console.log("Hello from Node.js");
       console.log("Node version:", process.version);
       console.log("Platform:", process.platform);
@@ -47,7 +49,7 @@ NB: Better to create a package.json on start of project using "npm init -y" comm
         "description": "",
         "license": "ISC",
         "author": "",
-        "type": "commonjs",
+        "type": "module",             # Change "commonjs" to "module" if using ES6 modules
         "main": "main.js",              # "main": "<value.js>" Specifies the traditional entry point when your package is loaded
         "scripts": {
           "test": "echo \"Error: no test specified\" && exit 1",
