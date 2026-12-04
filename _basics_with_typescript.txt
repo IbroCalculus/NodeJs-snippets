@@ -82,11 +82,15 @@ NB: If opening an existing project with a package.json file, first run "npm inst
    console.log(`This is test.js file`);
 
 
-------- Method 1: Compile .ts to .js file and then run ---------
+------- Method 1:Execute .ts file directly with node command (Applicable to NodeJs version 22.18.0 and later) ---------
+  cmd > node test.ts
+
+
+------- Method 2: Compile .ts to .js file and then run ---------
   cmd > tsc (OR npx tsc OR tsc --watch)
   cmd > node test.js
 
 
-------- Method 2: Execute .ts file directly ---------
+------- Method 3: Execute .ts file directly using npx tsx command ---------
   cmd > npm install tsx --save-dev
   cmd > npx tsx test.ts
